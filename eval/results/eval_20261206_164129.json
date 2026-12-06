@@ -1,0 +1,1192 @@
+{
+  "timestamp": "2026-12-06T16:41:29",
+  "config": {
+    "k": 5,
+    "depth": 20,
+    "rrf_k": 60,
+    "cases_file": "/Users/maii/rag-from-scratch/eval/cases_v2.yaml"
+  },
+  "runs": {
+    "正常路径": {
+      "faults": [],
+      "metrics": {
+        "dense": {
+          "n": 30,
+          "recall": 0.9,
+          "mrr": 0.7094444444444444,
+          "mean_ms": 8.42938196922963,
+          "by_cat": {
+            "semantic": 0.8125,
+            "identifier": 1.0
+          },
+          "by_cat_n": {
+            "semantic": 16,
+            "identifier": 14
+          }
+        },
+        "bm25": {
+          "n": 30,
+          "recall": 0.7666666666666667,
+          "mrr": 0.5122222222222221,
+          "mean_ms": 8.42938196922963,
+          "by_cat": {
+            "semantic": 0.6875,
+            "identifier": 0.8571428571428571
+          },
+          "by_cat_n": {
+            "semantic": 16,
+            "identifier": 14
+          }
+        },
+        "hybrid": {
+          "n": 30,
+          "recall": 0.9,
+          "mrr": 0.6844444444444444,
+          "mean_ms": 8.42938196922963,
+          "by_cat": {
+            "semantic": 0.8125,
+            "identifier": 1.0
+          },
+          "by_cat_n": {
+            "semantic": 16,
+            "identifier": 14
+          }
+        }
+      },
+      "union_ceiling": {
+        "n": 30,
+        "recall": 0.9666666666666667,
+        "mrr": 0.7189682539682539,
+        "mean_ms": 8.42938196922963,
+        "by_cat": {
+          "semantic": 0.9375,
+          "identifier": 1.0
+        },
+        "by_cat_n": {
+          "semantic": 16,
+          "identifier": 14
+        }
+      },
+      "rrf_k_sweep": {
+        "5": {
+          "n": 30,
+          "recall": 0.8666666666666667,
+          "mrr": 0.6805555555555556,
+          "mean_ms": 8.42938196922963,
+          "by_cat": {
+            "semantic": 0.75,
+            "identifier": 1.0
+          },
+          "by_cat_n": {
+            "semantic": 16,
+            "identifier": 14
+          }
+        },
+        "10": {
+          "n": 30,
+          "recall": 0.9333333333333333,
+          "mrr": 0.6994444444444443,
+          "mean_ms": 8.42938196922963,
+          "by_cat": {
+            "semantic": 0.875,
+            "identifier": 1.0
+          },
+          "by_cat_n": {
+            "semantic": 16,
+            "identifier": 14
+          }
+        },
+        "20": {
+          "n": 30,
+          "recall": 0.9,
+          "mrr": 0.6788888888888889,
+          "mean_ms": 8.42938196922963,
+          "by_cat": {
+            "semantic": 0.8125,
+            "identifier": 1.0
+          },
+          "by_cat_n": {
+            "semantic": 16,
+            "identifier": 14
+          }
+        },
+        "30": {
+          "n": 30,
+          "recall": 0.9,
+          "mrr": 0.6844444444444444,
+          "mean_ms": 8.42938196922963,
+          "by_cat": {
+            "semantic": 0.8125,
+            "identifier": 1.0
+          },
+          "by_cat_n": {
+            "semantic": 16,
+            "identifier": 14
+          }
+        },
+        "60": {
+          "n": 30,
+          "recall": 0.9,
+          "mrr": 0.6844444444444444,
+          "mean_ms": 8.42938196922963,
+          "by_cat": {
+            "semantic": 0.8125,
+            "identifier": 1.0
+          },
+          "by_cat_n": {
+            "semantic": 16,
+            "identifier": 14
+          }
+        }
+      }
+    }
+  },
+  "details": {
+    "正常路径": [
+      {
+        "id": "q01",
+        "category": "semantic",
+        "question": "怎么判断一家上市公司的盈利能力强不强？",
+        "expected_chunks": [
+          "doc04_1",
+          "doc04_5"
+        ],
+        "dense": [
+          "doc08_0",
+          "doc02_6",
+          "doc08_2",
+          "doc01_5",
+          "doc04_1"
+        ],
+        "bm25": [
+          "doc02_6",
+          "doc03_0",
+          "doc03_1",
+          "doc06_3",
+          "doc04_5"
+        ],
+        "hybrid": [
+          "doc02_6",
+          "doc03_0",
+          "doc03_1",
+          "doc04_6",
+          "doc04_5"
+        ],
+        "dense_rank": 5,
+        "bm25_rank": 5,
+        "hybrid_rank": 5,
+        "needs_review": true
+      },
+      {
+        "id": "q02",
+        "category": "semantic",
+        "question": "怎么判断现在某只股票的价格是贵还是便宜？",
+        "expected_chunks": [
+          "doc04_0",
+          "doc04_1",
+          "doc04_4"
+        ],
+        "dense": [
+          "doc04_3",
+          "doc01_4",
+          "doc01_5",
+          "doc04_7",
+          "doc07_1"
+        ],
+        "bm25": [
+          "doc04_3",
+          "doc04_8",
+          "doc04_0",
+          "doc04_6",
+          "doc04_1"
+        ],
+        "hybrid": [
+          "doc04_3",
+          "doc04_1",
+          "doc04_8",
+          "doc04_7",
+          "doc06_1"
+        ],
+        "dense_rank": null,
+        "bm25_rank": 3,
+        "hybrid_rank": 2,
+        "needs_review": false
+      },
+      {
+        "id": "q03",
+        "category": "semantic",
+        "question": "怎么看股票的趋势是不是处于上涨状态？",
+        "expected_chunks": [
+          "doc06_0",
+          "doc06_1",
+          "doc06_2"
+        ],
+        "dense": [
+          "doc08_2",
+          "doc02_24",
+          "doc06_7",
+          "doc07_1",
+          "doc08_3"
+        ],
+        "bm25": [
+          "doc06_4",
+          "doc06_3",
+          "doc05_9",
+          "doc04_6",
+          "doc06_9"
+        ],
+        "hybrid": [
+          "doc05_9",
+          "doc02_23",
+          "doc06_11",
+          "doc02_20",
+          "doc07_4"
+        ],
+        "dense_rank": null,
+        "bm25_rank": null,
+        "hybrid_rank": null,
+        "needs_review": false
+      },
+      {
+        "id": "q04",
+        "category": "semantic",
+        "question": "如果股票价格涨了，但是买的人变少了，这意味着什么？",
+        "expected_chunks": [
+          "doc07_5"
+        ],
+        "dense": [
+          "doc01_4",
+          "doc10_2",
+          "doc07_5",
+          "doc10_3",
+          "doc01_5"
+        ],
+        "bm25": [
+          "doc06_0",
+          "doc06_3",
+          "doc06_2",
+          "doc06_1",
+          "doc08_2"
+        ],
+        "hybrid": [
+          "doc08_2",
+          "doc10_1",
+          "doc01_4",
+          "doc06_0",
+          "doc10_2"
+        ],
+        "dense_rank": 3,
+        "bm25_rank": null,
+        "hybrid_rank": null,
+        "needs_review": true
+      },
+      {
+        "id": "q05",
+        "category": "semantic",
+        "question": "发生严重的通货膨胀时，对我们炒股有什么影响？",
+        "expected_chunks": [
+          "doc10_1",
+          "doc10_3",
+          "doc10_4"
+        ],
+        "dense": [
+          "doc10_6",
+          "doc10_5",
+          "doc10_4",
+          "doc10_1",
+          "doc10_14"
+        ],
+        "bm25": [
+          "doc10_8",
+          "doc01_0",
+          "doc10_15",
+          "doc10_6",
+          "doc10_4"
+        ],
+        "hybrid": [
+          "doc10_6",
+          "doc10_4",
+          "doc10_8",
+          "doc10_15",
+          "doc10_5"
+        ],
+        "dense_rank": 3,
+        "bm25_rank": 5,
+        "hybrid_rank": 2,
+        "needs_review": false
+      },
+      {
+        "id": "q06",
+        "category": "semantic",
+        "question": "什么是价值投资？它的核心逻辑是什么？",
+        "expected_chunks": [
+          "doc08_1",
+          "doc08_0",
+          "doc08_2"
+        ],
+        "dense": [
+          "doc04_3",
+          "doc04_6",
+          "doc04_5",
+          "doc04_9",
+          "doc04_4"
+        ],
+        "bm25": [
+          "doc06_3",
+          "doc04_4",
+          "doc04_6",
+          "doc04_3",
+          "doc08_0"
+        ],
+        "hybrid": [
+          "doc04_3",
+          "doc04_6",
+          "doc04_4",
+          "doc04_5",
+          "doc04_0"
+        ],
+        "dense_rank": null,
+        "bm25_rank": 5,
+        "hybrid_rank": null,
+        "needs_review": false
+      },
+      {
+        "id": "q07",
+        "category": "semantic",
+        "question": "买股票就是买公司，这句话怎么理解？",
+        "expected_chunks": [
+          "doc01_0",
+          "doc01_1",
+          "doc01_2"
+        ],
+        "dense": [
+          "doc01_1",
+          "doc01_2",
+          "doc01_8",
+          "doc01_0",
+          "doc02_0"
+        ],
+        "bm25": [
+          "doc04_3",
+          "doc06_3",
+          "doc06_0",
+          "doc06_4",
+          "doc08_5"
+        ],
+        "hybrid": [
+          "doc08_5",
+          "doc01_0",
+          "doc04_3",
+          "doc02_20",
+          "doc08_6"
+        ],
+        "dense_rank": 1,
+        "bm25_rank": null,
+        "hybrid_rank": 2,
+        "needs_review": false
+      },
+      {
+        "id": "q08",
+        "category": "semantic",
+        "question": "什么是杠杆交易？借钱炒股有什么风险？",
+        "expected_chunks": [
+          "doc09_0",
+          "doc09_1",
+          "doc09_2"
+        ],
+        "dense": [
+          "doc09_0",
+          "doc09_9",
+          "doc09_7",
+          "doc09_2",
+          "doc09_10"
+        ],
+        "bm25": [
+          "doc01_0",
+          "doc06_3",
+          "doc06_2",
+          "doc04_6",
+          "doc09_0"
+        ],
+        "hybrid": [
+          "doc09_0",
+          "doc09_1",
+          "doc01_0",
+          "doc09_8",
+          "doc01_5"
+        ],
+        "dense_rank": 1,
+        "bm25_rank": 5,
+        "hybrid_rank": 1,
+        "needs_review": false
+      },
+      {
+        "id": "q09",
+        "category": "semantic",
+        "question": "什么是趋势投资？和短线炒作有什么区别？",
+        "expected_chunks": [
+          "doc08_0",
+          "doc08_2",
+          "doc08_3"
+        ],
+        "dense": [
+          "doc08_2",
+          "doc08_7",
+          "doc02_14",
+          "doc02_24",
+          "doc08_6"
+        ],
+        "bm25": [
+          "doc06_1",
+          "doc01_0",
+          "doc06_3",
+          "doc06_2",
+          "doc04_6"
+        ],
+        "hybrid": [
+          "doc08_2",
+          "doc06_1",
+          "doc08_7",
+          "doc01_0",
+          "doc02_14"
+        ],
+        "dense_rank": 1,
+        "bm25_rank": null,
+        "hybrid_rank": 1,
+        "needs_review": true
+      },
+      {
+        "id": "q10",
+        "category": "semantic",
+        "question": "通过看财报，怎么知道公司手里到底有没有真金白银？",
+        "expected_chunks": [
+          "doc03_9",
+          "doc03_10",
+          "doc03_0"
+        ],
+        "dense": [
+          "doc03_11",
+          "doc03_0",
+          "doc03_1",
+          "doc03_3",
+          "doc03_9"
+        ],
+        "bm25": [
+          "doc03_0",
+          "doc03_11",
+          "doc06_1",
+          "doc06_10",
+          "doc01_0"
+        ],
+        "hybrid": [
+          "doc03_11",
+          "doc03_0",
+          "doc03_9",
+          "doc03_1",
+          "doc03_8"
+        ],
+        "dense_rank": 2,
+        "bm25_rank": 1,
+        "hybrid_rank": 2,
+        "needs_review": false
+      },
+      {
+        "id": "q11",
+        "category": "identifier",
+        "question": "股票有哪些基本特点？",
+        "expected_chunks": [
+          "doc01_2",
+          "doc01_3"
+        ],
+        "dense": [
+          "doc02_6",
+          "doc02_0",
+          "doc01_2",
+          "doc08_7",
+          "doc01_1"
+        ],
+        "bm25": [
+          "doc01_2",
+          "doc02_16",
+          "doc04_4",
+          "doc02_12",
+          "doc02_11"
+        ],
+        "hybrid": [
+          "doc01_2",
+          "doc02_6",
+          "doc01_0",
+          "doc01_4",
+          "doc08_0"
+        ],
+        "dense_rank": 3,
+        "bm25_rank": 1,
+        "hybrid_rank": 1,
+        "needs_review": false
+      },
+      {
+        "id": "q12",
+        "category": "identifier",
+        "question": "MACD 指标的默认参数一般设置成多少？",
+        "expected_chunks": [
+          "doc05_2",
+          "doc05_3",
+          "doc05_4"
+        ],
+        "dense": [
+          "doc05_2",
+          "doc05_1",
+          "doc06_8",
+          "doc05_15",
+          "doc05_12"
+        ],
+        "bm25": [
+          "doc05_1",
+          "doc05_2",
+          "doc06_8",
+          "doc06_9",
+          "doc06_7"
+        ],
+        "hybrid": [
+          "doc05_2",
+          "doc05_1",
+          "doc06_8",
+          "doc05_16",
+          "doc06_9"
+        ],
+        "dense_rank": 1,
+        "bm25_rank": 2,
+        "hybrid_rank": 1,
+        "needs_review": false
+      },
+      {
+        "id": "q13",
+        "category": "identifier",
+        "question": "主板、创业板和科创板的涨跌幅限制分别是多少？",
+        "expected_chunks": [
+          "doc09_1",
+          "doc09_2"
+        ],
+        "dense": [
+          "doc09_1",
+          "doc09_3",
+          "doc07_4",
+          "doc07_3",
+          "doc09_2"
+        ],
+        "bm25": [
+          "doc09_1",
+          "doc09_3",
+          "doc09_2",
+          "doc02_8",
+          "doc07_4"
+        ],
+        "hybrid": [
+          "doc09_1",
+          "doc09_3",
+          "doc07_4",
+          "doc09_2",
+          "doc02_8"
+        ],
+        "dense_rank": 1,
+        "bm25_rank": 1,
+        "hybrid_rank": 1,
+        "needs_review": false
+      },
+      {
+        "id": "q14",
+        "category": "identifier",
+        "question": "什么是蓝筹股？",
+        "expected_chunks": [
+          "doc02_4",
+          "doc02_6",
+          "doc02_12"
+        ],
+        "dense": [
+          "doc02_4",
+          "doc01_1",
+          "doc02_5",
+          "doc08_7",
+          "doc08_6"
+        ],
+        "bm25": [
+          "doc06_3",
+          "doc02_4",
+          "doc06_2",
+          "doc01_0",
+          "doc06_10"
+        ],
+        "hybrid": [
+          "doc02_4",
+          "doc01_1",
+          "doc01_0",
+          "doc04_6",
+          "doc06_3"
+        ],
+        "dense_rank": 1,
+        "bm25_rank": 2,
+        "hybrid_rank": 1,
+        "needs_review": false
+      },
+      {
+        "id": "q15",
+        "category": "identifier",
+        "question": "市盈率 (PE) 的计算公式是什么？",
+        "expected_chunks": [
+          "doc04_1",
+          "doc04_8",
+          "doc04_0"
+        ],
+        "dense": [
+          "doc04_1",
+          "doc04_0",
+          "doc04_4",
+          "doc04_2",
+          "doc04_5"
+        ],
+        "bm25": [
+          "doc04_1",
+          "doc04_0",
+          "doc02_27",
+          "doc04_6",
+          "doc04_4"
+        ],
+        "hybrid": [
+          "doc04_1",
+          "doc04_0",
+          "doc04_4",
+          "doc02_27",
+          "doc04_5"
+        ],
+        "dense_rank": 1,
+        "bm25_rank": 1,
+        "hybrid_rank": 1,
+        "needs_review": false
+      },
+      {
+        "id": "q16",
+        "category": "identifier",
+        "question": "什么是金叉？什么是死叉？",
+        "expected_chunks": [
+          "doc05_1",
+          "doc05_5",
+          "doc05_16"
+        ],
+        "dense": [
+          "doc06_0",
+          "doc06_1",
+          "doc06_11",
+          "doc05_16",
+          "doc05_5"
+        ],
+        "bm25": [
+          "doc06_1",
+          "doc06_0",
+          "doc06_2",
+          "doc06_3",
+          "doc01_0"
+        ],
+        "hybrid": [
+          "doc06_0",
+          "doc06_1",
+          "doc06_2",
+          "doc05_16",
+          "doc06_7"
+        ],
+        "dense_rank": 4,
+        "bm25_rank": null,
+        "hybrid_rank": 4,
+        "needs_review": false
+      },
+      {
+        "id": "q17",
+        "category": "identifier",
+        "question": "财务报表里的三大表是指哪三张表？",
+        "expected_chunks": [
+          "doc03_0",
+          "doc03_1",
+          "doc03_9"
+        ],
+        "dense": [
+          "doc03_1",
+          "doc03_0",
+          "doc03_9",
+          "doc03_11",
+          "doc03_8"
+        ],
+        "bm25": [
+          "doc03_0",
+          "doc03_1",
+          "doc03_9",
+          "doc02_7",
+          "doc06_1"
+        ],
+        "hybrid": [
+          "doc03_1",
+          "doc03_0",
+          "doc03_9",
+          "doc03_7",
+          "doc03_8"
+        ],
+        "dense_rank": 1,
+        "bm25_rank": 1,
+        "hybrid_rank": 1,
+        "needs_review": false
+      },
+      {
+        "id": "q18",
+        "category": "identifier",
+        "question": "均线MA20代表的是什么周期的平均成本? ",
+        "expected_chunks": [
+          "doc06_9",
+          "doc06_8",
+          "doc06_11"
+        ],
+        "dense": [
+          "doc06_8",
+          "doc06_0",
+          "doc06_1",
+          "doc05_3",
+          "doc06_7"
+        ],
+        "bm25": [
+          "doc06_3",
+          "doc06_6",
+          "doc06_9",
+          "doc06_1",
+          "doc06_0"
+        ],
+        "hybrid": [
+          "doc06_0",
+          "doc06_1",
+          "doc06_9",
+          "doc06_8",
+          "doc06_2"
+        ],
+        "dense_rank": 1,
+        "bm25_rank": 3,
+        "hybrid_rank": 3,
+        "needs_review": false
+      },
+      {
+        "id": "q19",
+        "category": "identifier",
+        "question": "融资融券交易中的维持担保比例低于多少会被强制平仓？",
+        "expected_chunks": [
+          "doc09_1",
+          "doc09_2",
+          "doc09_6"
+        ],
+        "dense": [
+          "doc09_2",
+          "doc09_1",
+          "doc09_4",
+          "doc09_3",
+          "doc09_12"
+        ],
+        "bm25": [
+          "doc09_2",
+          "doc09_1",
+          "doc09_5",
+          "doc09_6",
+          "doc09_4"
+        ],
+        "hybrid": [
+          "doc09_2",
+          "doc09_1",
+          "doc09_4",
+          "doc09_3",
+          "doc09_5"
+        ],
+        "dense_rank": 1,
+        "bm25_rank": 1,
+        "hybrid_rank": 1,
+        "needs_review": false
+      },
+      {
+        "id": "q20",
+        "category": "identifier",
+        "question": "什么是量价关系中的“放量上涨”？",
+        "expected_chunks": [
+          "doc07_0",
+          "doc07_4",
+          "doc07_5"
+        ],
+        "dense": [
+          "doc07_0",
+          "doc07_5",
+          "doc07_4",
+          "doc10_2",
+          "doc10_1"
+        ],
+        "bm25": [
+          "doc06_3",
+          "doc02_26",
+          "doc06_4",
+          "doc01_0",
+          "doc07_4"
+        ],
+        "hybrid": [
+          "doc07_4",
+          "doc07_0",
+          "doc07_3",
+          "doc06_3",
+          "doc06_4"
+        ],
+        "dense_rank": 1,
+        "bm25_rank": 5,
+        "hybrid_rank": 1,
+        "needs_review": false
+      },
+      {
+        "id": "q31",
+        "category": "semantic",
+        "question": "如果公司破产了，普通股的股东要承担什么责任？",
+        "expected_chunks": [
+          "doc01_1",
+          "doc01_2",
+          "doc01_3"
+        ],
+        "dense": [
+          "doc01_2",
+          "doc09_7",
+          "doc01_1",
+          "doc09_12",
+          "doc09_11"
+        ],
+        "bm25": [
+          "doc06_3",
+          "doc01_0",
+          "doc06_2",
+          "doc03_4",
+          "doc01_1"
+        ],
+        "hybrid": [
+          "doc01_2",
+          "doc01_1",
+          "doc01_3",
+          "doc09_5",
+          "doc02_11"
+        ],
+        "dense_rank": 1,
+        "bm25_rank": 5,
+        "hybrid_rank": 1,
+        "needs_review": false
+      },
+      {
+        "id": "q32",
+        "category": "identifier",
+        "question": "什么是 ST 股？",
+        "expected_chunks": [
+          "doc02_3",
+          "doc02_4",
+          "doc02_5"
+        ],
+        "dense": [
+          "doc02_4",
+          "doc02_3",
+          "doc01_1",
+          "doc02_6",
+          "doc02_5"
+        ],
+        "bm25": [
+          "doc02_4",
+          "doc01_0",
+          "doc02_3",
+          "doc04_6",
+          "doc02_27"
+        ],
+        "hybrid": [
+          "doc02_4",
+          "doc02_3",
+          "doc01_1",
+          "doc01_0",
+          "doc02_5"
+        ],
+        "dense_rank": 1,
+        "bm25_rank": 1,
+        "hybrid_rank": 1,
+        "needs_review": false
+      },
+      {
+        "id": "q33",
+        "category": "identifier",
+        "question": "资产负债表的基本等式是什么？",
+        "expected_chunks": [
+          "doc03_6",
+          "doc03_0",
+          "doc03_1"
+        ],
+        "dense": [
+          "doc03_1",
+          "doc03_7",
+          "doc03_10",
+          "doc03_5",
+          "doc02_1"
+        ],
+        "bm25": [
+          "doc03_1",
+          "doc03_9",
+          "doc03_7",
+          "doc03_10",
+          "doc06_3"
+        ],
+        "hybrid": [
+          "doc03_1",
+          "doc03_7",
+          "doc03_10",
+          "doc03_9",
+          "doc03_5"
+        ],
+        "dense_rank": 1,
+        "bm25_rank": 1,
+        "hybrid_rank": 1,
+        "needs_review": false
+      },
+      {
+        "id": "q34",
+        "category": "semantic",
+        "question": "市净率 (PB) 适合用来给什么类型的公司估值？",
+        "expected_chunks": [
+          "doc04_2",
+          "doc04_4",
+          "doc04_0"
+        ],
+        "dense": [
+          "doc04_2",
+          "doc04_4",
+          "doc04_0",
+          "doc04_5",
+          "doc04_1"
+        ],
+        "bm25": [
+          "doc04_2",
+          "doc04_0",
+          "doc04_4",
+          "doc04_5",
+          "doc04_1"
+        ],
+        "hybrid": [
+          "doc04_2",
+          "doc04_4",
+          "doc04_0",
+          "doc04_5",
+          "doc04_1"
+        ],
+        "dense_rank": 1,
+        "bm25_rank": 1,
+        "hybrid_rank": 1,
+        "needs_review": false
+      },
+      {
+        "id": "q35",
+        "category": "semantic",
+        "question": "MACD 指标出现顶背离意味着什么？",
+        "expected_chunks": [
+          "doc05_2",
+          "doc05_13",
+          "doc05_15"
+        ],
+        "dense": [
+          "doc05_16",
+          "doc05_2",
+          "doc05_17",
+          "doc05_8",
+          "doc02_23"
+        ],
+        "bm25": [
+          "doc06_2",
+          "doc05_2",
+          "doc05_16",
+          "doc05_1",
+          "doc08_3"
+        ],
+        "hybrid": [
+          "doc05_16",
+          "doc05_2",
+          "doc05_1",
+          "doc08_3",
+          "doc08_2"
+        ],
+        "dense_rank": 2,
+        "bm25_rank": 2,
+        "hybrid_rank": 2,
+        "needs_review": false
+      },
+      {
+        "id": "q36",
+        "category": "identifier",
+        "question": "均线系统中的“黄金交叉”是指哪两条线的交叉？",
+        "expected_chunks": [
+          "doc06_0",
+          "doc06_1",
+          "doc06_2"
+        ],
+        "dense": [
+          "doc06_0",
+          "doc06_11",
+          "doc06_2",
+          "doc06_9",
+          "doc06_1"
+        ],
+        "bm25": [
+          "doc06_1",
+          "doc06_2",
+          "doc06_0",
+          "doc04_3",
+          "doc06_4"
+        ],
+        "hybrid": [
+          "doc06_0",
+          "doc06_2",
+          "doc06_1",
+          "doc06_4",
+          "doc06_8"
+        ],
+        "dense_rank": 1,
+        "bm25_rank": 1,
+        "hybrid_rank": 1,
+        "needs_review": false
+      },
+      {
+        "id": "q37",
+        "category": "semantic",
+        "question": "量价关系中，地量地价代表什么市场含义？",
+        "expected_chunks": [
+          "doc07_2",
+          "doc07_3"
+        ],
+        "dense": [
+          "doc07_0",
+          "doc07_3",
+          "doc07_5",
+          "doc07_2",
+          "doc04_3"
+        ],
+        "bm25": [
+          "doc07_0",
+          "doc01_1",
+          "doc01_0",
+          "doc06_3",
+          "doc06_6"
+        ],
+        "hybrid": [
+          "doc07_0",
+          "doc07_6",
+          "doc01_8",
+          "doc07_3",
+          "doc01_1"
+        ],
+        "dense_rank": 2,
+        "bm25_rank": null,
+        "hybrid_rank": 4,
+        "needs_review": true
+      },
+      {
+        "id": "q38",
+        "category": "semantic",
+        "question": "基本面派和技术派的主要分歧是什么？",
+        "expected_chunks": [
+          "doc08_7",
+          "doc08_1",
+          "doc08_2"
+        ],
+        "dense": [
+          "doc02_6",
+          "doc08_0",
+          "doc08_7",
+          "doc05_17",
+          "doc08_2"
+        ],
+        "bm25": [
+          "doc08_1",
+          "doc02_6",
+          "doc08_2",
+          "doc08_3",
+          "doc08_6"
+        ],
+        "hybrid": [
+          "doc02_6",
+          "doc08_2",
+          "doc08_0",
+          "doc08_6",
+          "doc08_7"
+        ],
+        "dense_rank": 3,
+        "bm25_rank": 1,
+        "hybrid_rank": 2,
+        "needs_review": false
+      },
+      {
+        "id": "q39",
+        "category": "identifier",
+        "question": "融资买入的股票可以用来直接还券吗？",
+        "expected_chunks": [
+          "doc09_0",
+          "doc09_1",
+          "doc09_2"
+        ],
+        "dense": [
+          "doc09_0",
+          "doc09_11",
+          "doc09_7",
+          "doc09_5",
+          "doc09_4"
+        ],
+        "bm25": [
+          "doc03_4",
+          "doc01_0",
+          "doc09_4",
+          "doc09_3",
+          "doc03_5"
+        ],
+        "hybrid": [
+          "doc09_4",
+          "doc09_0",
+          "doc09_3",
+          "doc02_0",
+          "doc09_11"
+        ],
+        "dense_rank": 1,
+        "bm25_rank": null,
+        "hybrid_rank": 2,
+        "needs_review": false
+      },
+      {
+        "id": "q40",
+        "category": "semantic",
+        "question": "市场利率上升时，为什么股票估值通常会降低？",
+        "expected_chunks": [
+          "doc10_3",
+          "doc10_5",
+          "doc10_2"
+        ],
+        "dense": [
+          "doc10_3",
+          "doc10_2",
+          "doc01_5",
+          "doc04_8",
+          "doc01_4"
+        ],
+        "bm25": [
+          "doc10_3",
+          "doc04_6",
+          "doc04_5",
+          "doc10_1",
+          "doc10_2"
+        ],
+        "hybrid": [
+          "doc10_3",
+          "doc10_2",
+          "doc10_1",
+          "doc04_7",
+          "doc04_5"
+        ],
+        "dense_rank": 1,
+        "bm25_rank": 1,
+        "hybrid_rank": 1,
+        "needs_review": false
+      }
+    ]
+  }
+}
