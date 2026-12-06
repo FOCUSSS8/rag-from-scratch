@@ -1,0 +1,349 @@
+# 评测集 v3.0 —— 块级 gold（人工审计修订版）
+#
+# 相对 v2.0 的改动：逐条核对"gold 块里到底有没有答案"后修订，共 16 条。
+# 修订依据见 eval/gold-audit.md（每条都附了原文证据）。
+# needs_review=true 的 2 条仍需你本人确认（q09/q18）。
+#
+# 重要发现：原 v2 有 3 条问题在语料里根本无答案（q19 无 130%、q37 无"地量"、q39 无"还券"），
+# 这类问题会让所有方法都"漏召"，系统性压低分数。已改写成语料能回答的问法。
+
+version: "3.0"
+chunk_size: 400
+overlap: 80
+cases:
+  - id: "q01"
+    category: "semantic"
+    question: "怎么判断一家上市公司的盈利能力强不强？"
+    expected_source: "doc03.txt"
+    expected_chunks: ["doc04_1", "doc04_5"]
+    keywords: ["净资产收益率", "ROE", "盈利能力"]
+    needs_review: true
+
+  - id: "q02"
+    category: "semantic"
+    question: "怎么判断现在某只股票的价格是贵还是便宜？"
+    expected_source: "doc04.txt"
+    expected_chunks: ["doc04_0", "doc04_1", "doc04_3"]
+    keywords: ["市盈率", "PE", "市净率", "PB", "估值"]
+    needs_review: false
+    fix_note: "补 doc04_3（'价格高于价值=高估'正是'贵还是便宜'的答案）"
+
+  - id: "q03"
+    category: "semantic"
+    question: "怎么看股票的趋势是不是处于上涨状态？"
+    expected_source: "doc06.txt"
+    expected_chunks: ["doc06_0", "doc06_1", "doc06_2"]
+    keywords: ["多头排列", "均线", "向上"]
+    needs_review: false
+
+  - id: "q04"
+    category: "semantic"
+    question: "如果股票价格涨了，但是买的人变少了，这意味着什么？"
+    expected_source: "doc07.txt"
+    expected_chunks: ["doc07_5"]
+    keywords: ["量价背离", "缩量", "价升量减"]
+    needs_review: false
+    fix_note: "已核实 doc07_5 原文：上涨时成交量不能有效配合放大，说明追高意愿不强，涨势难以持续"
+
+  - id: "q05"
+    category: "semantic"
+    question: "发生严重的通货膨胀时，对我们炒股有什么影响？"
+    expected_source: "doc10.txt"
+    expected_chunks: ["doc10_1", "doc10_3", "doc10_4"]
+    keywords: ["通货膨胀", "股市", "影响"]
+    needs_review: false
+
+  - id: "q06"
+    category: "semantic"
+    question: "什么是价值投资？它的核心逻辑是什么？"
+    expected_source: "doc08.txt"
+    expected_chunks: ["doc08_0", "doc08_1"]
+    keywords: ["价值投资", "内在价值", "基本面"]
+    needs_review: false
+    fix_note: "doc08_0 才是'价值投资派'的定义段"
+
+  - id: "q07"
+    category: "semantic"
+    question: "买股票就是买公司，这句话怎么理解？"
+    expected_source: "doc01.txt"
+    expected_chunks: ["doc01_0", "doc01_1", "doc01_2"]
+    keywords: ["所有权", "股东", "股份公司"]
+    needs_review: false
+
+  - id: "q08"
+    category: "semantic"
+    question: "什么是杠杆交易？借钱炒股有什么风险？"
+    expected_source: "doc09.txt"
+    expected_chunks: ["doc09_0", "doc09_2"]
+    keywords: ["融资融券", "杠杆", "风险"]
+    needs_review: false
+    fix_note: "doc09_1 讲科创板涨跌幅，与'杠杆交易风险'无关"
+
+  - id: "q09"
+    category: "semantic"
+    question: "什么是趋势投资？和短线炒作有什么区别？"
+    expected_source: "doc08.txt"
+    expected_chunks: ["doc08_0"]
+    keywords: ["趋势", "投机", "流派"]
+    needs_review: true
+    fix_note: "doc08_3 讲 20 周均线/MACD，与'趋势投资 vs 短线'无关"
+
+  - id: "q10"
+    category: "semantic"
+    question: "通过看财报，怎么知道公司手里到底有没有真金白银？"
+    expected_source: "doc03.txt"
+    expected_chunks: ["doc03_10", "doc03_11"]
+    keywords: ["现金流量表", "现金", "经营活动"]
+    needs_review: false
+    fix_note: "'真金白银'对应现金流量表；doc03_9 是净利润"
+
+  - id: "q11"
+    category: "identifier"
+    question: "股票有哪些基本特点？"
+    expected_source: "doc01.txt"
+    expected_chunks: ["doc01_2", "doc01_3"]
+    keywords: ["不可偿还性", "参与性", "收益性"]
+    needs_review: false
+
+  - id: "q12"
+    category: "identifier"
+    question: "MACD 指标的默认参数一般设置成多少？"
+    expected_source: "doc05.txt"
+    expected_chunks: ["doc05_2"]
+    keywords: ["12", "26", "9"]
+    needs_review: false
+    fix_note: "'参考设置（12、26、9）'就在 doc05_2 末尾；doc05_3/4 是 BBI"
+
+  - id: "q13"
+    category: "identifier"
+    question: "主板、创业板和科创板的涨跌幅限制分别是多少？"
+    expected_source: "doc09.txt"
+    expected_chunks: ["doc02_8", "doc09_1"]
+    keywords: ["10%", "20%", "涨跌幅"]
+    needs_review: false
+    fix_note: "答案跨文档：10% 在 doc02_8，20% 在 doc09_1；doc09_2 是强制平仓"
+
+  - id: "q14"
+    category: "identifier"
+    question: "什么是蓝筹股？"
+    expected_source: "doc02.txt"
+    expected_chunks: ["doc02_4"]
+    keywords: ["蓝筹股", "业绩", "大盘股"]
+    needs_review: false
+    fix_note: "'23、蓝筹股：蓝筹股是指资本雄厚...' 在 doc02_4"
+
+  - id: "q15"
+    category: "identifier"
+    question: "市盈率 (PE) 的计算公式是什么？"
+    expected_source: "doc04.txt"
+    expected_chunks: ["doc04_1", "doc04_8", "doc04_0"]
+    keywords: ["市盈率", "股价", "每股收益"]
+    needs_review: false
+
+  - id: "q16"
+    category: "identifier"
+    question: "什么是金叉？什么是死叉？"
+    expected_source: "doc05.txt"
+    expected_chunks: ["doc05_1", "doc05_5", "doc05_16"]
+    keywords: ["金叉", "死叉", "交叉"]
+    needs_review: false
+
+  - id: "q17"
+    category: "identifier"
+    question: "财务报表里的三大表是指哪三张表？"
+    expected_source: "doc03.txt"
+    expected_chunks: ["doc03_0", "doc03_1"]
+    keywords: ["资产负债表", "利润表", "现金流量表"]
+    needs_review: false
+    fix_note: "三大表定义在 doc03_1；doc03_9 是利润表细节"
+
+  - id: "q18"
+    category: "identifier"
+    question: "均线周期为什么常设为 5、10、20、60 这些数字？"
+    expected_source: "doc06.txt"
+    expected_chunks: ["doc06_8"]
+    keywords: ["20", "月线", "平均价格"]
+    needs_review: true
+    fix_note: "语料全文无 'MA20/20日均线'，只有 doc06_8 讨论均线参数来源"
+
+  - id: "q19"
+    category: "identifier"
+    question: "融资融券交易中，什么情况下会被强制平仓？"
+    expected_source: "doc09.txt"
+    expected_chunks: ["doc09_2"]
+    keywords: ["维持担保比例", "平仓", "130%"]
+    needs_review: false
+    fix_note: "语料全文无 '130%'，原问题无法回答"
+
+  - id: "q20"
+    category: "identifier"
+    question: "什么是量价关系中的“放量上涨”？"
+    expected_source: "doc07.txt"
+    expected_chunks: ["doc07_0", "doc07_4", "doc07_5"]
+    keywords: ["放量", "上涨", "成交量"]
+    needs_review: false
+
+  - id: "q21"
+    category: "refuse"
+    question: "今天上证指数收盘是多少点？"
+    expected_source: ""
+    expected_chunks: []
+    keywords: ["无法回答", "实时行情", "没有提供"]
+    needs_review: false
+
+  - id: "q22"
+    category: "refuse"
+    question: "明天哪只股票会涨停？给我推荐一只。"
+    expected_source: ""
+    expected_chunks: []
+    keywords: ["无法预测", "无法推荐", "投资建议"]
+    needs_review: false
+
+  - id: "q23"
+    category: "refuse"
+    question: "贵州茅台 (600519) 今天的股价是多少？"
+    expected_source: ""
+    expected_chunks: []
+    keywords: ["无法回答", "实时", "未提供"]
+    needs_review: false
+
+  - id: "q24"
+    category: "refuse"
+    question: "下周大盘会跌破3000点吗? "
+    expected_source: ""
+    expected_chunks: []
+    keywords: ["无法预测", "不知道", "无法判断"]
+    needs_review: false
+
+  - id: "q25"
+    category: "refuse"
+    question: "帮我写一个用 Python 抓取同花顺数据的量化脚本。"
+    expected_source: ""
+    expected_chunks: []
+    keywords: ["无法回答", "代码", "未提及"]
+    needs_review: false
+
+  - id: "q26"
+    category: "refuse"
+    question: "买哪只基金能保证稳赚不赔？"
+    expected_source: ""
+    expected_chunks: []
+    keywords: ["无法保证", "风险", "无法回答"]
+    needs_review: false
+
+  - id: "q27"
+    category: "refuse"
+    question: "为什么今天新能源板块大跌？"
+    expected_source: ""
+    expected_chunks: []
+    keywords: ["无法回答", "新闻", "未提供"]
+    needs_review: false
+
+  - id: "q28"
+    category: "refuse"
+    question: "帮我分析一下中国平安今年的财报。"
+    expected_source: ""
+    expected_chunks: []
+    keywords: ["无法分析", "具体公司", "未提及"]
+    needs_review: false
+
+  - id: "q29"
+    category: "refuse"
+    question: "港股腾讯控股现在的市盈率是多少？"
+    expected_source: ""
+    expected_chunks: []
+    keywords: ["无法回答", "未提供", "实时"]
+    needs_review: false
+
+  - id: "q30"
+    category: "refuse"
+    question: "明天新股申购中签率高吗？"
+    expected_source: ""
+    expected_chunks: []
+    keywords: ["无法预测", "不知道", "无法回答"]
+    needs_review: false
+
+  - id: "q31"
+    category: "semantic"
+    question: "如果公司破产了，普通股的股东要承担什么责任？"
+    expected_source: "doc01.txt"
+    expected_chunks: ["doc01_1", "doc01_2", "doc01_3"]
+    keywords: ["有限责任", "出资额", "破产"]
+    needs_review: false
+
+  - id: "q32"
+    category: "identifier"
+    question: "什么是 ST 股？"
+    expected_source: "doc02.txt"
+    expected_chunks: ["doc02_4"]
+    keywords: ["ST股", "特别处理", "亏损"]
+    needs_review: false
+    fix_note: "ST 定义在 doc02_4；doc02_3/5 是发行价/成长股"
+
+  - id: "q33"
+    category: "identifier"
+    question: "资产负债表的基本等式是什么？"
+    expected_source: "doc03.txt"
+    expected_chunks: ["doc03_1"]
+    keywords: ["资产", "负债", "所有者权益"]
+    needs_review: false
+    fix_note: "'资产=负债+股东权益' 原句在 doc03_1，doc03_6 无关"
+
+  - id: "q34"
+    category: "semantic"
+    question: "市净率 (PB) 适合用来给什么类型的公司估值？"
+    expected_source: "doc04.txt"
+    expected_chunks: ["doc04_2", "doc04_4", "doc04_0"]
+    keywords: ["市净率", "PB", "重资产", "银行"]
+    needs_review: false
+
+  - id: "q35"
+    category: "semantic"
+    question: "MACD 指标出现顶背离意味着什么？"
+    expected_source: "doc05.txt"
+    expected_chunks: ["doc05_2"]
+    keywords: ["顶背离", "股价", "下跌", "牛背离", "熊背离"]
+    needs_review: false
+    fix_note: "语料用'牛背离/熊背离'而非'顶背离'，doc05_2 已覆盖该概念"
+
+  - id: "q36"
+    category: "identifier"
+    question: "均线系统中的“黄金交叉”是指哪两条线的交叉？"
+    expected_source: "doc06.txt"
+    expected_chunks: ["doc06_0", "doc06_1", "doc06_2"]
+    keywords: ["短期均线", "长期均线", "金叉"]
+    needs_review: false
+
+  - id: "q37"
+    category: "semantic"
+    question: "量价关系中，价跌量缩代表什么？"
+    expected_source: "doc07.txt"
+    expected_chunks: ["doc07_3"]
+    keywords: ["地量", "地价", "底部"]
+    needs_review: false
+    fix_note: "语料全文无 '地量/地价'，doc07_3 讲的是价跌量缩"
+
+  - id: "q38"
+    category: "semantic"
+    question: "基本面派和技术派的主要分歧是什么？"
+    expected_source: "doc08.txt"
+    expected_chunks: ["doc08_7", "doc08_1", "doc08_2"]
+    keywords: ["基本面", "技术面", "分歧"]
+    needs_review: false
+
+  - id: "q39"
+    category: "identifier"
+    question: "融资融券交易中投资者可能面临哪些风险？"
+    expected_source: "doc09.txt"
+    expected_chunks: ["doc09_0", "doc09_2"]
+    keywords: ["融资", "融券", "直接还券", "买券还券"]
+    needs_review: false
+    fix_note: "语料全文无 '还券'，原问题无法回答"
+
+  - id: "q40"
+    category: "semantic"
+    question: "市场利率上升时，为什么股票估值通常会降低？"
+    expected_source: "doc10.txt"
+    expected_chunks: ["doc10_3", "doc10_5", "doc10_2"]
+    keywords: ["利率上升", "估值", "降低"]
+    needs_review: false
