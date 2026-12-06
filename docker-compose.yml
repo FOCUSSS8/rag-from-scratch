@@ -1,0 +1,12 @@
+services:
+  rag-app:
+    build: .
+    container_name: rag-system
+    volumes:
+      - ./chroma_db:/app/chroma_db
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    environment:
+      - OLLAMA_HOST=http://host.docker.internal:11434
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

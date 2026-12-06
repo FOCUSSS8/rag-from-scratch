@@ -1,0 +1,4 @@
+environment: "air-gapped" # 纯内网/断网环境
+llm_provider: "ollama"
+embedding_provider: "bge-small-zh-v1.5"
+offline_mode: true

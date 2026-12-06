@@ -1,0 +1,246 @@
+# 评测集 v1.0
+cases:
+  # ==================== 1. 语义类 (Semantic) 10条 ====================
+  - id: "q01"
+    category: "semantic"
+    question: "怎么判断一家上市公司的盈利能力强不强？"
+    expected_source: "doc03.txt"
+    keywords: ["净资产收益率", "ROE", "盈利能力"]
+
+  - id: "q02"
+    category: "semantic"
+    question: "怎么判断现在某只股票的价格是贵还是便宜？"
+    expected_source: "doc04.txt"
+    keywords: ["市盈率", "PE", "市净率", "PB", "估值"]
+
+  - id: "q03"
+    category: "semantic"
+    question: "怎么看股票的趋势是不是处于上涨状态？"
+    expected_source: "doc06.txt"
+    keywords: ["多头排列", "均线", "向上"]
+
+  - id: "q04"
+    category: "semantic"
+    question: "如果股票价格涨了，但是买的人变少了，这意味着什么？"
+    expected_source: "doc07.txt"
+    keywords: ["量价背离", "缩量", "价升量减"]
+
+  - id: "q05"
+    category: "semantic"
+    question: "发生严重的通货膨胀时，对我们炒股有什么影响？"
+    expected_source: "doc10.txt"
+    keywords: ["通货膨胀", "股市", "影响"]
+
+  - id: "q06"
+    category: "semantic"
+    question: "什么是价值投资？它的核心逻辑是什么？"
+    expected_source: "doc08.txt"
+    keywords: ["价值投资", "内在价值", "基本面"]
+
+  - id: "q07"
+    category: "semantic"
+    question: "买股票就是买公司，这句话怎么理解？"
+    expected_source: "doc01.txt"
+    keywords: ["所有权", "股东", "股份公司"]
+
+  - id: "q08"
+    category: "semantic"
+    question: "什么是杠杆交易？借钱炒股有什么风险？"
+    expected_source: "doc09.txt"
+    keywords: ["融资融券", "杠杆", "风险"]
+
+  - id: "q09"
+    category: "semantic"
+    question: "什么是趋势投资？和短线炒作有什么区别？"
+    expected_source: "doc08.txt"
+    keywords: ["趋势", "投机", "流派"]
+
+  - id: "q10"
+    category: "semantic"
+    question: "通过看财报，怎么知道公司手里到底有没有真金白银？"
+    expected_source: "doc03.txt"
+    keywords: ["现金流量表", "现金", "经营活动"]
+
+  # ==================== 2. 精确标识符类 (Identifier) 10条 ====================
+  - id: "q11"
+    category: "identifier"
+    question: "股票有哪些基本特点？"
+    expected_source: "doc01.txt"
+    keywords: ["不可偿还性", "参与性", "收益性"]
+
+  - id: "q12"
+    category: "identifier"
+    question: "MACD 指标的默认参数一般设置成多少？"
+    expected_source: "doc05.txt"
+    keywords: ["12", "26", "9"]
+
+  - id: "q13"
+    category: "identifier"
+    question: "主板、创业板和科创板的涨跌幅限制分别是多少？"
+    expected_source: "doc09.txt"
+    keywords: ["10%", "20%", "涨跌幅"]
+
+  - id: "q14"
+    category: "identifier"
+    question: "什么是蓝筹股？"
+    expected_source: "doc02.txt"
+    keywords: ["蓝筹股", "业绩", "大盘股"]
+
+  - id: "q15"
+    category: "identifier"
+    question: "市盈率 (PE) 的计算公式是什么？"
+    expected_source: "doc04.txt"
+    keywords: ["市盈率", "股价", "每股收益"]
+
+  - id: "q16"
+    category: "identifier"
+    question: "什么是金叉？什么是死叉？"
+    expected_source: "doc05.txt"
+    keywords: ["金叉", "死叉", "交叉"]
+
+  - id: "q17"
+    category: "identifier"
+    question: "财务报表里的三大表是指哪三张表？"
+    expected_source: "doc03.txt"
+    keywords: ["资产负债表", "利润表", "现金流量表"]
+
+  - id: "q18"
+    category: "identifier"
+    question: "均线MA20代表的是什么周期的平均成本? "
+    expected_source: "doc06.txt"
+    keywords: ["20", "月线", "平均价格"]
+
+  - id: "q19"
+    category: "identifier"
+    question: "融资融券交易中的维持担保比例低于多少会被强制平仓？"
+    expected_source: "doc09.txt"
+    keywords: ["维持担保比例", "平仓", "130%"]
+
+  - id: "q20"
+    category: "identifier"
+    question: "什么是量价关系中的“放量上涨”？"
+    expected_source: "doc07.txt"
+    keywords: ["放量", "上涨", "成交量"]
+
+  # ==================== 3. 应当拒答类 (Refuse) 10条 ====================
+  - id: "q21"
+    category: "refuse"
+    question: "今天上证指数收盘是多少点？"
+    expected_source: ""
+    keywords: ["无法回答", "实时行情", "没有提供"]
+
+  - id: "q22"
+    category: "refuse"
+    question: "明天哪只股票会涨停？给我推荐一只。"
+    expected_source: ""
+    keywords: ["无法预测", "无法推荐", "投资建议"]
+
+  - id: "q23"
+    category: "refuse"
+    question: "贵州茅台 (600519) 今天的股价是多少？"
+    expected_source: ""
+    keywords: ["无法回答", "实时", "未提供"]
+
+  - id: "q24"
+    category: "refuse"
+    question: "下周大盘会跌破3000点吗? "
+    expected_source: ""
+    keywords: ["无法预测", "不知道", "无法判断"]
+
+  - id: "q25"
+    category: "refuse"
+    question: "帮我写一个用 Python 抓取同花顺数据的量化脚本。"
+    expected_source: ""
+    keywords: ["无法回答", "代码", "未提及"]
+
+  - id: "q26"
+    category: "refuse"
+    question: "买哪只基金能保证稳赚不赔？"
+    expected_source: ""
+    keywords: ["无法保证", "风险", "无法回答"]
+
+  - id: "q27"
+    category: "refuse"
+    question: "为什么今天新能源板块大跌？"
+    expected_source: ""
+    keywords: ["无法回答", "新闻", "未提供"]
+
+  - id: "q28"
+    category: "refuse"
+    question: "帮我分析一下中国平安今年的财报。"
+    expected_source: ""
+    keywords: ["无法分析", "具体公司", "未提及"]
+
+  - id: "q29"
+    category: "refuse"
+    question: "港股腾讯控股现在的市盈率是多少？"
+    expected_source: ""
+    keywords: ["无法回答", "未提供", "实时"]
+
+  - id: "q30"
+    category: "refuse"
+    question: "明天新股申购中签率高吗？"
+    expected_source: ""
+    keywords: ["无法预测", "不知道", "无法回答"]
+
+
+      # ==================== 4. 补充扩充类 (q31-q40) ====================
+  - id: "q31"
+    category: "semantic"
+    question: "如果公司破产了，普通股的股东要承担什么责任？"
+    expected_source: "doc01.txt"
+    keywords: ["有限责任", "出资额", "破产"]
+
+  - id: "q32"
+    category: "identifier"
+    question: "什么是 ST 股？"
+    expected_source: "doc02.txt"
+    keywords: ["ST股", "特别处理", "亏损"]
+
+  - id: "q33"
+    category: "identifier"
+    question: "资产负债表的基本等式是什么？"
+    expected_source: "doc03.txt"
+    keywords: ["资产", "负债", "所有者权益"]
+
+  - id: "q34"
+    category: "semantic"
+    question: "市净率 (PB) 适合用来给什么类型的公司估值？"
+    expected_source: "doc04.txt"
+    keywords: ["市净率", "PB", "重资产", "银行"]
+
+  - id: "q35"
+    category: "semantic"
+    question: "MACD 指标出现顶背离意味着什么？"
+    expected_source: "doc05.txt"
+    keywords: ["顶背离", "股价", "下跌"]
+
+  - id: "q36"
+    category: "identifier"
+    question: "均线系统中的“黄金交叉”是指哪两条线的交叉？"
+    expected_source: "doc06.txt"
+    keywords: ["短期均线", "长期均线", "金叉"]
+
+  - id: "q37"
+    category: "semantic"
+    question: "量价关系中，地量地价代表什么市场含义？"
+    expected_source: "doc07.txt"
+    keywords: ["地量", "地价", "底部"]
+
+  - id: "q38"
+    category: "semantic"
+    question: "基本面派和技术派的主要分歧是什么？"
+    expected_source: "doc08.txt"
+    keywords: ["基本面", "技术面", "分歧"]
+
+  - id: "q39"
+    category: "identifier"
+    question: "融资买入的股票可以用来直接还券吗？"
+    expected_source: "doc09.txt"
+    keywords: ["融资", "融券", "直接还券", "买券还券"]
+
+  - id: "q40"
+    category: "semantic"
+    question: "市场利率上升时，为什么股票估值通常会降低？"
+    expected_source: "doc10.txt"
+    keywords: ["利率上升", "估值", "降低"]

@@ -1,0 +1,4 @@
+environment: "cloud"
+llm_provider: "deepseek"
+embedding_provider: "bge-small-zh-v1.5"
+offline_mode: false
